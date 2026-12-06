@@ -1,0 +1,17 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>Sign in</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn">Sign in</button>
+  </form>
+  <hr>
+  <p class="small muted">Demo accounts (password <code>demo1234</code>):</p>
+  <ul class="small">
+    <li><code>manager</code>: can change everything, including Offer/Hired and deletes</li>
+    <li><code>recruiter</code>: can edit and move candidates up to Interview, add notes</li>
+    <li><code>viewer</code>: read-only; the AI can't change anything for them</li>
+  </ul>
+</div>
+{% endblock %}

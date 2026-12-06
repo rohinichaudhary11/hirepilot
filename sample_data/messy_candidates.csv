@@ -1,0 +1,15 @@
+Full Name,E-mail,Phone No.,Applied For,Status,Exp,Notice Period,City,Skill Set,Remarks
+  riya   SHARMA ,Riya.Sharma@Gmail.com ,98765-12345,backend engineer,Interviewing,3 yrs,Immediate,pune,"python; django ,SQL",Good communicator
+"PATEL, amit",amit.patel@example.com,+91 99001 12233,Frontend Engineer,tech round,5,2 weeks,AHMEDABAD,"js, reactjs, CSS",
+Neha Verma,neha.verma@example.com,9876543210,Product Designer,Offered,4.5 years,1 month,Mumbai,Figma|Research|figma,Asked for 20% hike
+Siddharth Rao,siddharth.rao@example,98700 00001,Data Analyst,Applied,2,15 days,Hyderabad,"SQL, excel",email is broken on purpose
+RIYA SHARMA,riya.sharma@gmail.com,9876512345,Backend Engineer,Applied,3,Immediate,Pune,Python,Duplicate of the first row
+Farhan Ali,farhan.ali@example.com,not available,Backend Enginer,screen,6 yrs,60,Delhi,"Java,Spring Boot , sql",Role has a typo
+Lakshmi Pillai,lakshmi.pillai@example.com,+91 98450 99887,Data Analyst,Selected,8 months,serving 45 days,Chennai,"SQL, Power BI",
+,ghost@example.com,,Backend Engineer,Applied,,,,,No name on purpose
+Manish Tiwari,manish.tiwari@example.com,98989 89898,Devops Engineer,no,7,3 months,Lucknow,"aws, docker, Terraform",New role not in the system
+Pooja Reddy,pooja.reddy@example.com,9000090000,frontend engineer,???,fresher,asap,Hyderabad,"HTML, css, js",stage unknown
+Aarav Mehta,aarav.mehta@example.com,98765 43210,Backend Engineer,Interview,4,15,Pune,Python,Already in database
+Zoya Khan,zoya.khan@example.com,+44 7700 900123,Product Designer,Joined,2 yrs,NA,London,UX,Notice is garbage
+ tarun   kumar ,TARUN.KUMAR@EXAMPLE.COM,(022) 2345 6789,Frontend  Engineer,Application Received,4.0,4 wks,mumbai,"React.js,typescript,react",
+,,,,,,,,,

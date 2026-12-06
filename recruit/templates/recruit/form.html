@@ -1,0 +1,6 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="card narrow"><h1>{{ title }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+  <button class="btn">Save</button> <a href="{% url back %}">Cancel</a></form></div>
+{% endblock %}

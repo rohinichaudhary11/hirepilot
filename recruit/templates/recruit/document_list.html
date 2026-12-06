@@ -1,0 +1,11 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="bar"><h1>Documents</h1></div>
+<p class="muted">Upload policies or guidelines (.txt, .md, .pdf). The AI assistant searches them and cites the exact section it used.</p>
+{% if can_write %}<form method="post" action="{% url 'document_upload' %}" enctype="multipart/form-data" class="card inline">{% csrf_token %}
+  <input name="title" placeholder="Title (optional)"> <input type="file" name="file" accept=".txt,.md,.pdf" required> <button class="btn">Upload</button></form>{% endif %}
+<table><thead><tr><th>Title</th><th>File</th><th>Sections</th><th>Uploaded</th><th></th></tr></thead>
+{% for d in docs %}<tr><td><a href="{% url 'document_detail' d.id %}"><b>{{ d.title }}</b></a></td><td>{{ d.filename }}</td><td>{{ d.n }}</td><td>{{ d.uploaded_at|date:"d M Y" }}</td>
+  <td>{% if can_delete %}<form method="post" action="{% url 'document_delete' d.id %}" onsubmit="return confirm('Delete?')">{% csrf_token %}<button class="link danger">Delete</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5" class="muted">No documents yet.</td></tr>{% endfor %}</table>
+{% endblock %}

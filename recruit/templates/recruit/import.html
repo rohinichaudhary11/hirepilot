@@ -1,0 +1,25 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="bar"><h1>Import and clean a CSV</h1><a href="{% url 'sample_csv' %}">Download the deliberately messy sample</a></div>
+<form method="post" enctype="multipart/form-data" class="card inline">{% csrf_token %}
+  <input type="file" name="file" accept=".csv,text/csv" required> <button class="btn">Clean and preview</button>
+  <span class="small muted">Nothing is saved until you approve the preview.</span>
+</form>
+{% if report %}
+  {% if report.summary.error %}<div class="flash error">{{ report.summary.error }}</div>
+  {% else %}
+  <div class="stats">
+    <div><b>{{ report.summary.total }}</b> rows read</div><div><b>{{ report.summary.importable }}</b> importable</div>
+    <div><b>{{ report.summary.fixed }}</b> auto-fixed</div><div><b>{{ report.summary.skipped }}</b> skipped</div>
+  </div>
+  {% if report.summary.new_jobs %}<p class="small">New jobs that will be created: {% for j in report.summary.new_jobs %}<span class="pill">{{ j }}</span> {% endfor %}</p>{% endif %}
+  {% if report.skipped %}<h3>Skipped rows</h3><table>{% for s in report.skipped %}<tr><td>line {{ s.line }}</td><td>{{ s.name|default:"(no name)" }}</td><td class="danger">{{ s.reason }}</td></tr>{% endfor %}</table>{% endif %}
+  <h3>Cleaned rows</h3>
+  <table><thead><tr><th>Line</th><th>Name</th><th>Email</th><th>Job</th><th>Stage</th><th>Exp</th><th>Notice</th><th>What was fixed</th></tr></thead>
+  {% for r in report.rows %}<tr><td>{{ r.line }}</td><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ r.job }}</td><td>{{ r.stage }}</td><td>{{ r.experience_years|default_if_none:"-" }}</td><td>{{ r.notice_period_days|default_if_none:"-" }}</td>
+    <td class="small">{% for ch in r.changes %}<div>- {{ ch }}</div>{% empty %}<span class="muted">clean</span>{% endfor %}</td></tr>{% endfor %}
+  </table>
+  {% if report.rows %}<form method="post" action="{% url 'import_commit' %}">{% csrf_token %}<button class="btn">Import {{ report.summary.importable }} candidates</button></form>{% endif %}
+  {% endif %}
+{% endif %}
+{% endblock %}

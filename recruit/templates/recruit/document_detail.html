@@ -1,0 +1,5 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="bar"><h1>{{ doc.title }}</h1><a href="{% url 'document_list' %}">All documents</a></div>
+{% for c in chunks %}<div class="card"><span class="pill">section {{ c.index }}</span><div class="pre">{{ c.text }}</div></div>{% endfor %}
+{% endblock %}

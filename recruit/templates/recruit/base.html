@@ -1,0 +1,15 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}HirePilot{% endblock %}</title><link rel="stylesheet" href="{% static 'recruit/app.css' %}"></head>
+<body>
+<header class="top"><a class="brand" href="{% url 'pipeline' %}"><span class="brand-mark">H</span><span>Hire<b>Pilot</b></span></a>
+{% if user.is_authenticated %}<nav class="nav-main">
+<a class="{% if request.resolver_match.url_name == 'pipeline' %}active{% endif %}" href="{% url 'pipeline' %}"><span>O</span> Overview</a>
+<a class="{% if 'candidate' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'candidate_list' %}"><span>C</span> Candidates</a>
+<a class="{% if 'job' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'job_list' %}"><span>R</span> Roles</a>
+<a class="{% if 'document' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'document_list' %}"><span>K</span> Knowledge</a>
+{% if can_write %}<a class="{% if 'import' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'import_csv' %}"><span>U</span> Import</a>{% endif %}</nav>
+<div class="who"><span class="avatar">{{ user.username|first|upper }}</span><span class="who-copy"><b>{{ user.username }}</b><small>{{ role|title }}</small></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form></div>{% endif %}</header>
+<main>{% for m in messages %}<div class="flash {{ m.tags }}">{{ m }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+{% if user.is_authenticated %}<button id="chat-toggle" class="chat-fab"><span>*</span> Ask HirePilot</button><aside id="chat" class="chat" hidden><div class="chat-head"><div class="chat-title"><span class="ai-spark">*</span><span><b>HirePilot AI</b><small>Grounded in your workspace</small></span></div><button id="chat-close" class="link">Close</button></div><div id="chat-log" class="chat-log"><div class="msg bot">Ask me about candidates, jobs or uploaded policies. Try:<div class="suggest"><button>Who can join soon?</button><button>How many candidates are in each stage?</button><button>Who has Python skills?</button><button>What is the relocation allowance?</button></div></div></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Ask a question..." autocomplete="off" maxlength="500"><button class="btn">Send</button></form></aside><script>window.CSRF="{{ csrf_token }}";window.URLS={chat:"{% url 'api_chat' %}",confirm:"/api/actions/ID/confirm/",reject:"/api/actions/ID/reject/"};</script><script src="{% static 'recruit/chat.js' %}"></script>{% endif %}
+</body></html>

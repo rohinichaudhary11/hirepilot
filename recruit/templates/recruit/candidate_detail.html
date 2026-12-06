@@ -1,0 +1,19 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="bar"><h1>{{ c.name }} <span class="pill st-{{ c.stage }}">{{ c.get_stage_display }}</span></h1>
+  <div>{% if can_write %}<a class="btn alt" href="{% url 'candidate_edit' c.id %}">Edit</a>{% endif %}
+  {% if can_delete %}<form class="inline" method="post" action="{% url 'candidate_delete' c.id %}" onsubmit="return confirm('Delete this candidate?')">{% csrf_token %}<button class="btn danger">Delete</button></form>{% endif %}</div></div>
+<div class="grid2">
+  <div class="card"><dl>
+    <dt>Email</dt><dd>{{ c.email }}</dd><dt>Phone</dt><dd>{{ c.phone|default:"-" }}</dd>
+    <dt>Job</dt><dd>{{ c.job.title|default:"-" }}</dd><dt>Location</dt><dd>{{ c.location|default:"-" }}</dd>
+    <dt>Experience</dt><dd>{{ c.experience_years|default_if_none:"-" }} yrs</dd>
+    <dt>Notice period</dt><dd>{% if c.notice_period_days is None %}-{% else %}{{ c.notice_period_days }} days{% endif %}</dd>
+    <dt>Skills</dt><dd>{% for s in c.skill_list %}<span class="pill">{{ s }}</span> {% empty %}-{% endfor %}</dd>
+  </dl></div>
+  <div class="card"><h3>Notes</h3><p>{{ c.notes|default:"No notes."|linebreaksbr }}</p>
+    <h3>Change history (via assistant)</h3>
+    {% for h in history %}<p class="small"><span class="pill">{{ h.status }}</span> {{ h.field }}: {{ h.old_value|default:"-" }} to <b>{{ h.new_value }}</b><br><span class="muted">{{ h.result }}</span></p>{% empty %}<p class="muted small">None yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

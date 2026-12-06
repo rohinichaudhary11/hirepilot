@@ -1,0 +1,20 @@
+{% extends "recruit/base.html" %}
+{% block content %}
+<div class="bar"><h1>Candidates</h1>
+  <form method="get" class="inline">
+    <input name="q" value="{{ q }}" placeholder="Search name, email, skill, city">
+    <select name="stage"><option value="">Any stage</option>{% for v,l in stages %}<option value="{{ v }}" {% if v == stage %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+    <select name="job"><option value="">Any job</option>{% for j in jobs %}<option value="{{ j.id }}" {% if job == j.id|stringformat:"s" %}selected{% endif %}>{{ j.title }}</option>{% endfor %}</select>
+    <button class="btn alt">Filter</button>
+  </form>
+  {% if can_write %}<a class="btn" href="{% url 'candidate_new' %}">+ Candidate</a>{% endif %}
+</div>
+<table><thead><tr><th>Name</th><th>Job</th><th>Stage</th><th>Exp</th><th>Notice</th><th>Skills</th><th>Location</th></tr></thead>
+{% for c in candidates %}<tr>
+  <td><a href="{% url 'candidate_detail' c.id %}"><b>{{ c.name }}</b></a><div class="small muted">{{ c.email }}</div></td>
+  <td>{{ c.job.title|default:"-" }}</td><td><span class="pill st-{{ c.stage }}">{{ c.get_stage_display }}</span></td>
+  <td>{{ c.experience_years|default_if_none:"-" }}</td><td>{% if c.notice_period_days is None %}-{% else %}{{ c.notice_period_days }}d{% endif %}</td>
+  <td class="small">{{ c.skills }}</td><td>{{ c.location }}</td>
+</tr>{% empty %}<tr><td colspan="7" class="muted">No candidates match.</td></tr>{% endfor %}
+</table>
+{% endblock %}
